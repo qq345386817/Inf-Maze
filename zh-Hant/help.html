@@ -37,40 +37,64 @@
   <link rel="apple-touch-icon" href="/images/gameplay/app-icon.3b782a7d17fc.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/images/gameplay/app-icon.3b782a7d17fc.png">
   <link rel="manifest" href="/favicon/site.webmanifest">
-  <link rel="stylesheet" href="/style/generated/site.e38c3f8bc9dc.css">
+  <link rel="stylesheet" href="/style/generated/site.2444e736b1dd.css">
   <title>Infinity Maze 幫助｜玩法、重玩與操作指南</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"在 iPhone 或 iPad 上","acceptedAnswer":{"@type":"Answer","text":"點按路徑方向，或使用方向按鈕：點按移動一步，按住連續移動。雙指縮放、拖曳平移查看迷宮。 在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。 六邊形和蜂巢迷宮支援六方向移動，可點擊斜向路徑前進。 點擊「Start Over」開始新遊戲。 Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。 Pro 解鎖全部英雄，並使累計排行榜得分翻倍。 如需目前迷宮的紙本版本，可使用 Print。 圓形迷宮支援八方向移動。"}},{"@type":"Question","name":"在 Mac 上","acceptedAnswer":{"@type":"Answer","text":"點按路徑方向或使用鍵盤。六方向迷宮可用 W/E/A/D/Z/X；圓形迷宮可用 Q/W/E/A/D/Z/X/C。 在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。 六邊形和蜂巢迷宮支援六方向移動，可點擊或使用支援的控制方式朝斜向路徑移動。 點擊「Start Over」開始新遊戲。 Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。 Pro 解鎖全部英雄，並使累計排行榜得分翻倍。 如需目前迷宮的紙本版本，可使用 Print。 圓形迷宮支援八方向移動。"}},{"@type":"Question","name":"在 Apple TV 上","acceptedAnswer":{"@type":"Answer","text":"在遙控器點按板上滑動，按最接近的迷宮方向移動。 六邊形和蜂巢迷宮可透過斜向滑動支援六方向移動。 遙控器方向鍵是四個主要方向的快捷操作。 按下遙控器的播放/暫停鍵打開設定。 按兩下遙控器點按板打開 Game Center。 Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。 Pro 解鎖全部英雄，並使累計排行榜得分翻倍。 圓形迷宮支援八方向移動。 在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。"}},{"@type":"Question","name":"可以離線玩嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。核心迷宮玩法支援離線；Game Center 功能需要網路連線並登入。"}},{"@type":"Question","name":"能重玩同一座迷宮嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。過關後可查看用時、步數、回頭次數、星級與分數。「再玩一次」保留同一佈局，「新迷宮」則產生另一種佈局。"}},{"@type":"Question","name":"Infinity Maze 免費嗎？","acceptedAnswer":{"@type":"Answer","text":"App 可免費下載，無需 Pro 即可體驗核心迷宮玩法。可選 Pro 內購可解鎖全部英雄，並使累計排行榜得分加倍。目前價格以 App 內顯示為準。"}},{"@type":"Question","name":"如何移動與查看迷宮？","acceptedAnswer":{"@type":"Answer","text":"在 iPhone 與 iPad 上，可點按路徑方向，或點按、按住方向按鈕移動；雙指縮放、拖曳平移。Mac 支援鍵盤或點按操作；Apple TV 使用 Siri Remote 點按板滑動。"}}]}</script>
 </head>
-<body><div class="page"><div class="container">
-<header class="topbar">
-  <a class="brand" href="/zh-Hant/" aria-label="Infinity Maze 首頁">
-    <img src="/images/gameplay/app-icon.3b782a7d17fc.png" alt="" width="44" height="44">
-    <span>Infinity Maze</span>
-  </a>
-  <nav class="nav" aria-label="語言"><a href="/zh-Hant/">首頁</a><a href="/zh-Hant/help" aria-current="page">幫助</a><a href="/zh-Hant/support">支援</a><a href="/zh-Hant/privacy-policy">隱私</a>
-    <label class="language-switch"><span>語言</span><select aria-label="語言" onchange="if (this.value) window.location.href=this.value"><option value="/help">English</option><option value="/ar/help">العربية</option><option value="/de-DE/help">Deutsch</option><option value="/es-ES/help">Español</option><option value="/fr-FR/help">Français</option><option value="/ja/help">日本語</option><option value="/ko/help">한국어</option><option value="/zh-Hans/help">简体中文</option><option value="/zh-Hant/help" selected>繁體中文</option></select></label>
-  </nav>
-</header>
+<body>
+<div class="page">
+<div class="ambient-backdrop" aria-hidden="true"><div class="ambient-orb ambient-orb--cyan"></div><div class="ambient-orb ambient-orb--portal"></div></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="topbar-wrap" data-topbar>
+  <header class="topbar">
+    <a class="brand" href="/zh-Hant/" aria-label="Infinity Maze 首頁">
+      <img src="/images/gameplay/app-icon.3b782a7d17fc.png" alt="" width="44" height="44">
+      <span>Infinity Maze</span>
+    </a>
+    <nav class="nav" aria-label="Infinity Maze"><a href="/zh-Hant/">首頁</a><a href="/zh-Hant/help" aria-current="page">幫助</a><a href="/zh-Hant/support">支援</a><a href="/zh-Hant/privacy-policy">隱私</a></nav>
+    <label class="language-switch"><span>語言</span><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select data-language-select><option value="/help">English</option><option value="/ar/help">العربية</option><option value="/de-DE/help">Deutsch</option><option value="/es-ES/help">Español</option><option value="/fr-FR/help">Français</option><option value="/ja/help">日本語</option><option value="/ko/help">한국어</option><option value="/zh-Hans/help">简体中文</option><option value="/zh-Hant/help" selected>繁體中文</option></select></label>
+  </header>
+</div>
+<div class="container">
 <main>
-  <header class="page-header"><p class="kicker">幫助</p><h1>「Infinity Maze」怎麼玩</h1><p class="lead">了解四種玩法、迷霧、同局重玩、各平台操作、離線遊玩與可選 Pro 權益。</p></header>
-  <section class="help-grid"><article class="help-card"><span class="card-index">01</span><h2>在 iPhone 或 iPad 上</h2><ul><li>點按路徑方向，或使用方向按鈕：點按移動一步，按住連續移動。雙指縮放、拖曳平移查看迷宮。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li><li>六邊形和蜂巢迷宮支援六方向移動，可點擊斜向路徑前進。</li><li>點擊「Start Over」開始新遊戲。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>如需目前迷宮的紙本版本，可使用 Print。</li><li>圓形迷宮支援八方向移動。</li></ul></article>
-<article class="help-card"><span class="card-index">02</span><h2>在 Mac 上</h2><ul><li>點按路徑方向或使用鍵盤。六方向迷宮可用 W/E/A/D/Z/X；圓形迷宮可用 Q/W/E/A/D/Z/X/C。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li><li>六邊形和蜂巢迷宮支援六方向移動，可點擊或使用支援的控制方式朝斜向路徑移動。</li><li>點擊「Start Over」開始新遊戲。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>如需目前迷宮的紙本版本，可使用 Print。</li><li>圓形迷宮支援八方向移動。</li></ul></article>
-<article class="help-card"><span class="card-index">03</span><h2>在 Apple TV 上</h2><ul><li>在遙控器點按板上滑動，按最接近的迷宮方向移動。</li><li>六邊形和蜂巢迷宮可透過斜向滑動支援六方向移動。</li><li>遙控器方向鍵是四個主要方向的快捷操作。</li><li>按下遙控器的播放/暫停鍵打開設定。</li><li>按兩下遙控器點按板打開 Game Center。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>圓形迷宮支援八方向移動。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li></ul></article></section>
-  <section class="section" id="play-modes" aria-labelledby="modes-title">
-    <div class="section-intro"><h2 id="modes-title">四種玩法，尋找出口。</h2><p>除了形狀與難度，還能選擇遊戲模式。不同規則帶來不同挑戰，也影響過關後的星級評價。</p></div>
-    <div class="mode-grid"><article class="mode-card"><span class="card-index">01</span><h3>經典模式</h3><p>按自己的步調探索並過關。</p></article><article class="mode-card"><span class="card-index">02</span><h3>最少步數</h3><p>尋找更有效率的路線，星級更重視最短路徑。</p></article><article class="mode-card"><span class="card-index">03</span><h3>計時挑戰</h3><p>爭取在目標時間內過關，星級依完成用時評價。</p></article><article class="mode-card"><span class="card-index">04</span><h3>不走回頭路</h3><p>不能反向移動，需要更謹慎地選擇路線。</p></article></div>
-    <p class="section-note">迷霧是一項額外選項：它會限制探索時能看見的迷宮範圍。</p>
+  <header class="page-header"><p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>幫助</p><h1>「Infinity Maze」怎麼玩</h1><p class="lead">了解四種玩法、迷霧、同局重玩、各平台操作、離線遊玩與可選 Pro 權益。</p></header>
+  <section class="help-grid"><article class="help-card" data-reveal style="--delay:0ms"><span class="card-index">01</span><h2>在 iPhone 或 iPad 上</h2><ul><li>點按路徑方向，或使用方向按鈕：點按移動一步，按住連續移動。雙指縮放、拖曳平移查看迷宮。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li><li>六邊形和蜂巢迷宮支援六方向移動，可點擊斜向路徑前進。</li><li>點擊「Start Over」開始新遊戲。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>如需目前迷宮的紙本版本，可使用 Print。</li><li>圓形迷宮支援八方向移動。</li></ul></article>
+<article class="help-card" data-reveal style="--delay:70ms"><span class="card-index">02</span><h2>在 Mac 上</h2><ul><li>點按路徑方向或使用鍵盤。六方向迷宮可用 W/E/A/D/Z/X；圓形迷宮可用 Q/W/E/A/D/Z/X/C。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li><li>六邊形和蜂巢迷宮支援六方向移動，可點擊或使用支援的控制方式朝斜向路徑移動。</li><li>點擊「Start Over」開始新遊戲。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>如需目前迷宮的紙本版本，可使用 Print。</li><li>圓形迷宮支援八方向移動。</li></ul></article>
+<article class="help-card" data-reveal style="--delay:140ms"><span class="card-index">03</span><h2>在 Apple TV 上</h2><ul><li>在遙控器點按板上滑動，按最接近的迷宮方向移動。</li><li>六邊形和蜂巢迷宮可透過斜向滑動支援六方向移動。</li><li>遙控器方向鍵是四個主要方向的快捷操作。</li><li>按下遙控器的播放/暫停鍵打開設定。</li><li>按兩下遙控器點按板打開 Game Center。</li><li>Easy、Medium、Hard 和 Insane 難度分別對應 5、15、45、100 分。</li><li>Pro 解鎖全部英雄，並使累計排行榜得分翻倍。</li><li>圓形迷宮支援八方向移動。</li><li>在迷宮類型選單中選擇矩形、六邊形、蜂巢或圓形。</li></ul></article></section>
+  <section class="section modes-section" id="play-modes" aria-labelledby="modes-title">
+    <div class="section-intro" data-reveal>
+      <div><p class="section-number">03</p><h2 id="modes-title">四種玩法，尋找出口。</h2></div>
+      <p>除了形狀與難度，還能選擇遊戲模式。不同規則帶來不同挑戰，也影響過關後的星級評價。</p>
+    </div>
+    <div class="mode-grid"><article class="mode-card" data-mode="0" data-reveal style="--delay:0ms"><div class="mode-head"><span class="card-index">01</span><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg></span></div><h3>經典模式</h3><p>按自己的步調探索並過關。</p></article><article class="mode-card" data-mode="1" data-reveal style="--delay:70ms"><div class="mode-head"><span class="card-index">02</span><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H13a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h-1"/></svg></span></div><h3>最少步數</h3><p>尋找更有效率的路線，星級更重視最短路徑。</p></article><article class="mode-card" data-mode="2" data-reveal style="--delay:140ms"><div class="mode-head"><span class="card-index">03</span><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9 3h6M12 3v2"/></svg></span></div><h3>計時挑戰</h3><p>爭取在目標時間內過關，星級依完成用時評價。</p></article><article class="mode-card" data-mode="3" data-reveal style="--delay:210ms"><div class="mode-head"><span class="card-index">04</span><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/><path d="M5 7v10" stroke-opacity=".55"/></svg></span></div><h3>不走回頭路</h3><p>不能反向移動，需要更謹慎地選擇路線。</p></article></div>
+    <div class="fog-callout" data-fog-spotlight data-reveal>
+      <div class="fog-grid" aria-hidden="true"></div>
+      <span class="fog-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 4" stroke-opacity=".6"/></svg></span>
+      <p class="section-note">迷霧是一項額外選項：它會限制探索時能看見的迷宮範圍。</p>
+    </div>
   </section>
-  <section class="section" aria-labelledby="faq-title">
-    <div class="section-intro"><h2 id="faq-title">開始前，你可能想了解</h2></div>
-    <div class="faq-list"><details><summary>可以離線玩嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>可以。核心迷宮玩法支援離線；Game Center 功能需要網路連線並登入。</p></details><details><summary>能重玩同一座迷宮嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>可以。過關後可查看用時、步數、回頭次數、星級與分數。「再玩一次」保留同一佈局，「新迷宮」則產生另一種佈局。</p></details><details><summary>Infinity Maze 免費嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>App 可免費下載，無需 Pro 即可體驗核心迷宮玩法。可選 Pro 內購可解鎖全部英雄，並使累計排行榜得分加倍。目前價格以 App 內顯示為準。</p></details><details><summary>如何移動與查看迷宮？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>在 iPhone 與 iPad 上，可點按路徑方向，或點按、按住方向按鈕移動；雙指縮放、拖曳平移。Mac 支援鍵盤或點按操作；Apple TV 使用 Siri Remote 點按板滑動。</p></details></div>
-
+  <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="faq-layout">
+      <div class="faq-aside" data-reveal>
+        <p class="section-number">04</p>
+        <h2 id="faq-title">開始前，你可能想了解</h2>
+      </div>
+      <div class="faq-list" data-reveal><details><summary>可以離線玩嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>可以。核心迷宮玩法支援離線；Game Center 功能需要網路連線並登入。</p></details><details><summary>能重玩同一座迷宮嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>可以。過關後可查看用時、步數、回頭次數、星級與分數。「再玩一次」保留同一佈局，「新迷宮」則產生另一種佈局。</p></details><details><summary>Infinity Maze 免費嗎？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>App 可免費下載，無需 Pro 即可體驗核心迷宮玩法。可選 Pro 內購可解鎖全部英雄，並使累計排行榜得分加倍。目前價格以 App 內顯示為準。</p></details><details><summary>如何移動與查看迷宮？<span class="faq-toggle" aria-hidden="true">+</span></summary><p>在 iPhone 與 iPad 上，可點按路徑方向，或點按、按住方向按鈕移動；雙指縮放、拖曳平移。Mac 支援鍵盤或點按操作；Apple TV 使用 Siri Remote 點按板滑動。</p></details></div>
+    </div>
   </section>
-  <section class="download-panel"><div><h2>一個迷宮，涵蓋所有 Apple 裝置</h2><p>適配 iPhone、iPad、Mac 和 Apple TV，支援離線遊玩，並針對不同螢幕設計操作方式。</p></div><a class="button primary compact" href="https://apps.apple.com/tw/app/infinity-maze/id6608970522"><img class="store-icon" src="/images/app-store-icon.svg" alt="" width="24" height="24"><span>前往 App Store 下載</span></a></section>
+  <section class="download-panel" data-reveal><div><h2>一個迷宮，涵蓋所有 Apple 裝置</h2><p>適配 iPhone、iPad、Mac 和 Apple TV，支援離線遊玩，並針對不同螢幕設計操作方式。</p></div><a class="button primary compact" href="https://apps.apple.com/tw/app/infinity-maze/id6608970522"><img class="store-icon" src="/images/app-store-icon.svg" alt="" width="24" height="24"><span>前往 App Store 下載</span></a></section>
 </main>
 <footer class="footer">
-  <div class="footer-main"><div><strong>Infinity Maze</strong><p>Infinity Maze — 適用於 Apple 裝置的無限程式生成迷宮。</p></div><a class="button primary compact" href="https://apps.apple.com/tw/app/infinity-maze/id6608970522"><img class="store-icon" src="/images/app-store-icon.svg" alt="" width="24" height="24"><span>前往 App Store 下載</span></a></div>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="/images/gameplay/app-icon.3b782a7d17fc.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+      <div><strong>Infinity Maze</strong><p>Infinity Maze — 適用於 Apple 裝置的無限程式生成迷宮。</p></div>
+    </div>
+    <a class="button primary compact" href="https://apps.apple.com/tw/app/infinity-maze/id6608970522"><img class="store-icon" src="/images/app-store-icon.svg" alt="" width="24" height="24"><span>前往 App Store 下載</span></a>
+  </div>
   <nav class="footer-languages" aria-label="語言"><span>語言</span><div><a href="/help" hreflang="en" lang="en">English</a><a href="/ar/help" hreflang="ar" lang="ar">العربية</a><a href="/de-DE/help" hreflang="de" lang="de-DE">Deutsch</a><a href="/es-ES/help" hreflang="es" lang="es-ES">Español</a><a href="/fr-FR/help" hreflang="fr" lang="fr-FR">Français</a><a href="/ja/help" hreflang="ja" lang="ja">日本語</a><a href="/ko/help" hreflang="ko" lang="ko">한국어</a><a href="/zh-Hans/help" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-Hant/help" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></div></nav>
 </footer>
-</div></div></body>
+</div></div>
+<script src="/script/generated/gameplay.52cbdb0f6ec1.js" defer></script>
+</body>
 </html>

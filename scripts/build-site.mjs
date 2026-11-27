@@ -30,7 +30,9 @@ function recordPage(locale, pageKey, html) {
   const unchanged = previous ? previous.hash === hash : fs.existsSync(existingFile) && contentHash(fs.readFileSync(existingFile, "utf8")) === hash;
   revisions[url] = { hash, lastModified: unchanged ? previous?.lastModified ?? previousDates.get(url) ?? today : today };
 }
+
 const tokenCss = `:root{${tokens.color.tokens.map(t => `--${t.name}:${t.value};`).join("")}${["spacing","radius"].flatMap(f => tokens[f].tokens.map(t => `--${t.name}:${t.value};`)).join("")}${Object.entries(tokens.type.families).map(([name,value]) => `--font-${name}:${value};`).join("")}}\n`;
+
 function fingerprint(folder, name, ext, source) {
   const hash = createHash("sha256").update(source).digest("hex").slice(0, 12);
   const dir = path.join(rootDir, folder, "generated");
@@ -44,8 +46,9 @@ function fingerprint(folder, name, ext, source) {
   fs.writeFileSync(path.join(dir, file), source);
   return `/${folder}/generated/${file}`;
 }
-const websiteCss = fingerprint("style", "site", "css", tokenCss + fs.readFileSync(path.join(rootDir,"style/site.css"),"utf8"));
-const websiteJs = fingerprint("script", "gameplay", "js", fs.readFileSync(path.join(rootDir,"script/gameplay.js"),"utf8"));
+
+const websiteCss = fingerprint("style", "site", "css", tokenCss + fs.readFileSync(path.join(rootDir, "style/site.css"), "utf8"));
+const websiteJs = fingerprint("script", "gameplay", "js", fs.readFileSync(path.join(rootDir, "script/gameplay.js"), "utf8"));
 
 const locales = [
   { key: "en", folder: "", htmlLang: "en", hreflang: "en", ogLocale: "en_US", label: "English" },
@@ -192,15 +195,17 @@ function header(locale, pageKey) {
     const current = key === pageKey ? ' aria-current="page"' : "";
     return `<a href="${pagePath(locale, key)}"${current}>${escapeHtml(t[key])}</a>`;
   }).join("");
-  return `<header class="topbar">
-  <a class="brand" href="${pagePath(locale, "home")}" aria-label="Infinity Maze ${escapeHtml(t.home)}">
-    <img src="${pageKey === "privacy" ? "/favicon/apple-touch-icon.png" : gameplay.brand.src}" alt="" width="44" height="44">
-    <span>Infinity Maze</span>
-  </a>
-  <nav class="nav" aria-label="${escapeHtml(t.language)}">${nav}
-    <label class="language-switch"><span>${escapeHtml(t.language)}</span><select aria-label="${escapeHtml(t.language)}" onchange="if (this.value) window.location.href=this.value">${languageOptions(locale, pageKey)}</select></label>
-  </nav>
-</header>`;
+  return `<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="topbar-wrap" data-topbar>
+  <header class="topbar">
+    <a class="brand" href="${pagePath(locale, "home")}" aria-label="Infinity Maze ${escapeHtml(t.home)}">
+      <img src="${pageKey === "privacy" ? "/favicon/apple-touch-icon.png" : gameplay.brand.src}" alt="" width="44" height="44">
+      <span>Infinity Maze</span>
+    </a>
+    <nav class="nav" aria-label="Infinity Maze">${nav}</nav>
+    <label class="language-switch"><span>${escapeHtml(t.language)}</span><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select data-language-select>${languageOptions(locale, pageKey)}</select></label>
+  </header>
+</div>`;
 }
 
 function storeButton(locale, compact = false) {
@@ -211,7 +216,12 @@ function storeButton(locale, compact = false) {
 function footer(locale, pageKey) {
   const t = ui[locale.key];
   return `<footer class="footer">
-  <div class="footer-main"><div><strong>Infinity Maze</strong><p>${escapeHtml(t.copyright)}</p></div>${pageKey === "home" ? "" : storeButton(locale, true)}</div>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="${pageKey === "privacy" ? "/favicon/apple-touch-icon.png" : gameplay.brand.src}" alt="" width="36" height="36" loading="lazy" decoding="async">
+      <div><strong>Infinity Maze</strong><p>${escapeHtml(t.copyright)}</p></div>
+    </div>${pageKey === "home" ? "" : `\n    ${storeButton(locale, true)}`}
+  </div>
   <nav class="footer-languages" aria-label="${escapeHtml(t.language)}"><span>${escapeHtml(t.language)}</span><div>${languageLinks(locale, pageKey)}</div></nav>
 </footer>`;
 }
@@ -254,32 +264,127 @@ ${alternateLinks(pageKey)}
 }
 
 const shapes = ["rectangular", "hexagonal", "honeycomb", "circular"];
-const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+const shapeGlyphs = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h8v8M12 4v4h8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><path d="M12 3v9l7.5 4.2M12 12 4.5 16.2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="9 4 13 6.3 13 10.9 9 13.2 5 10.9 5 6.3"/><polygon points="15 10.8 19 13.1 19 17.7 15 20 11 17.7 11 13.1"/><polygon points="15 4 19 6.3 19 10.9 15 13.2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 1 1-4.5 7.2M12 3v4M17 12h4"/></svg>',
+];
+
+const modeIcons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H13a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h-1"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9 3h6M12 3v2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/><path d="M5 7v10" stroke-opacity=".55"/></svg>',
+];
+
+const featureVisuals = [
+  // 1. Finish. Compare. Replay. — dual route path + stars + replay ring
+  `<svg class="bento-art" viewBox="0 0 320 148" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="im-path-a" x1="28" y1="112" x2="292" y2="36" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#40e0f0"/><stop offset="1" stop-color="#8b6cff"/>
+      </linearGradient>
+    </defs>
+    <g stroke="currentColor" stroke-opacity=".09" stroke-width="1">
+      <path d="M24 28h272M24 60h272M24 92h272M24 124h272M72 16v120M136 16v120M200 16v120M264 16v120"/>
+    </g>
+    <path d="M36 114H92V56H156V110H224V44H282" stroke="#adb6cf" stroke-opacity=".35" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="bento-route" d="M36 114H128V78H224V44H282" stroke="url(#im-path-a)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="114" r="6" fill="#40e0f0"/>
+    <circle cx="282" cy="44" r="10" fill="#8b6cff" fill-opacity=".22" stroke="#8b6cff" stroke-width="2"/>
+    <circle cx="282" cy="44" r="4" fill="#f5f7ff"/>
+    <g transform="translate(214 102)" fill="#ffd133">
+      <path d="M10 1l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/>
+      <path d="M34 1l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/>
+      <path d="M58 1l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z" fill-opacity=".35"/>
+    </g>
+  </svg>`,
+  // 2. Change the rules — 4 rule cells + luminous fog aperture ring
+  `<svg class="bento-art" viewBox="0 0 320 148" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="im-fog-cone" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#40e0f0" stop-opacity=".28"/>
+        <stop offset="68%" stop-color="#40e0f0" stop-opacity=".06"/>
+        <stop offset="100%" stop-color="#080d17" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g stroke="#40e0f0" stroke-opacity=".22" stroke-width="1.5">
+      <rect x="28" y="24" width="112" height="44" rx="10" fill="#162235" fill-opacity=".75"/>
+      <rect x="180" y="24" width="112" height="44" rx="10" fill="#162235" fill-opacity=".45"/>
+      <rect x="28" y="82" width="112" height="44" rx="10" fill="#162235" fill-opacity=".45"/>
+      <rect x="180" y="82" width="112" height="44" rx="10" fill="#162235" fill-opacity=".75"/>
+    </g>
+    <circle cx="160" cy="74" r="56" fill="url(#im-fog-cone)"/>
+    <circle cx="160" cy="74" r="36" stroke="#40e0f0" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <circle cx="160" cy="74" r="18" fill="#0e1624" stroke="#40e0f0" stroke-width="2"/>
+    <circle cx="160" cy="74" r="6" fill="#40e0f0"/>
+    <path d="M52 46h28M204 46h24M52 104h24M204 104h28" stroke="#adb6cf" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  // 3. Take it with you — Apple multi-device skyline (iPhone, iPad, Mac, Apple TV)
+  `<svg class="bento-art" viewBox="0 0 320 148" fill="none" aria-hidden="true">
+    <line x1="24" y1="118" x2="296" y2="118" stroke="#40e0f0" stroke-opacity=".35" stroke-width="1.5"/>
+    <rect x="34" y="62" width="32" height="56" rx="7" fill="#162235" stroke="#40e0f0" stroke-width="1.6"/>
+    <line x1="46" y1="68" x2="54" y2="68" stroke="#40e0f0" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="82" y="46" width="54" height="72" rx="8" fill="#162235" stroke="#adb6cf" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M95 68h28v24h-16v-12h-12" stroke="#40e0f0" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="34" width="84" height="58" rx="7" fill="#162235" stroke="#adb6cf" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M142 96h104l-6 10H148z" fill="#162235" stroke="#adb6cf" stroke-opacity=".45" stroke-width="1.4"/>
+    <circle cx="194" cy="63" r="14" stroke="#40e0f0" stroke-width="1.6" stroke-dasharray="18 7"/>
+    <rect x="252" y="42" width="38" height="28" rx="5" fill="#162235" stroke="#8b6cff" stroke-opacity=".8" stroke-width="1.5"/>
+    <path d="M265 76h12M271 70v6" stroke="#8b6cff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="261" y="88" width="20" height="30" rx="5" fill="#162235" stroke="#adb6cf" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="271" cy="98" r="3.5" stroke="#40e0f0" stroke-width="1.4"/>
+  </svg>`,
+];
+
+const platformBadges = [
+  { name: "iPhone", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>' },
+  { name: "iPad", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M9 15h2"/></svg>' },
+  { name: "Mac", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="14" height="9.5" rx="1.5"/><path d="M1.5 16h17"/></svg>' },
+  { name: "Apple TV", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="4" width="15" height="10" rx="2"/><path d="M7 16.5h6"/></svg>' },
+];
+
 function gameImage(asset, alt, className, eager = false) {
-  return `<img class="${className}" src="${asset.src}" alt="${escapeHtml(alt)}" width="${asset.width}" height="${asset.height}" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`;
+  return `<img class="${className}" src="${asset.src}" alt="${escapeHtml(alt)}" width="${asset.width}" height="${asset.height}" ${eager ? 'fetchpriority="high" loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 function renderModes(locale) {
   const text = website[locale.key];
-  return `<section class="section" id="play-modes" aria-labelledby="modes-title">
-    <div class="section-intro"><h2 id="modes-title">${escapeHtml(text.modesTitle)}</h2><p>${escapeHtml(text.modesIntro)}</p></div>
-    <div class="mode-grid">${text.modes.map((mode, index) => `<article class="mode-card"><span class="card-index">0${index + 1}</span><h3>${escapeHtml(mode.name)}</h3><p>${escapeHtml(mode.body)}</p></article>`).join("")}</div>
-    <p class="section-note">${escapeHtml(text.fogBody)}</p>
+  return `<section class="section modes-section" id="play-modes" aria-labelledby="modes-title">
+    <div class="section-intro" data-reveal>
+      <div><p class="section-number">03</p><h2 id="modes-title">${escapeHtml(text.modesTitle)}</h2></div>
+      <p>${escapeHtml(text.modesIntro)}</p>
+    </div>
+    <div class="mode-grid">${text.modes.map((mode, index) => `<article class="mode-card" data-mode="${index}" data-reveal style="--delay:${index * 70}ms"><div class="mode-head"><span class="card-index">0${index + 1}</span><span class="mode-icon">${modeIcons[index]}</span></div><h3>${escapeHtml(mode.name)}</h3><p>${escapeHtml(mode.body)}</p></article>`).join("")}</div>
+    <div class="fog-callout" data-fog-spotlight data-reveal>
+      <div class="fog-grid" aria-hidden="true"></div>
+      <span class="fog-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 4" stroke-opacity=".6"/></svg></span>
+      <p class="section-note">${escapeHtml(text.fogBody)}</p>
+    </div>
   </section>`;
 }
 
 function renderFaq(locale, includeHelpLink = false) {
   const text = website[locale.key];
-  return `<section class="section" aria-labelledby="faq-title">
-    <div class="section-intro"><h2 id="faq-title">${escapeHtml(text.faqTitle)}</h2></div>
-    <div class="faq-list">${text.faqs.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="faq-toggle" aria-hidden="true">+</span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div>
-${includeHelpLink ? `<a class="text-action" href="${pagePath(locale, "help")}">${escapeHtml(ui[locale.key].help)}${arrow}</a>` : ""}
+  return `<section class="section faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="faq-layout">
+      <div class="faq-aside" data-reveal>
+        <p class="section-number">04</p>
+        <h2 id="faq-title">${escapeHtml(text.faqTitle)}</h2>${includeHelpLink ? `\n        <a class="text-action" href="${pagePath(locale, "help")}">${escapeHtml(ui[locale.key].help)}${arrow}</a>` : ""}
+      </div>
+      <div class="faq-list" data-reveal>${text.faqs.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="faq-toggle" aria-hidden="true">+</span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div>
+    </div>
   </section>`;
 }
 
 function renderHome(locale) {
   const t = ui[locale.key];
   const home = website[locale.key];
+  const heroDefaultIndex = 3;
+  const heroDefaultShape = shapes[heroDefaultIndex];
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -301,38 +406,90 @@ function renderHome(locale) {
   return `${documentHead(locale, "home", home.seoTitle, home.seoDescription, schema)}
 <body class="home-page">
 <a class="skip-link" href="#main">${escapeHtml(home.skip)}</a>
-<div class="page"><div class="container">
+<div class="page">
+<div class="ambient-backdrop" aria-hidden="true"><div class="ambient-orb ambient-orb--cyan"></div><div class="ambient-orb ambient-orb--portal"></div><div class="ambient-grid"></div></div>
 ${header(locale, "home")}
+<div class="container">
 <main id="main">
-  <section class="hero">
+  <section class="hero" data-hero-stage>
     <div class="hero-copy">
-      <p class="kicker">${escapeHtml(home.eyebrow)}</p>
-      <h1>${home.headline.map(line=>`<span>${escapeHtml(line)}</span>`).join("")}</h1>
+      <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>${escapeHtml(home.eyebrow)}</p>
+      <h1>${home.headline.map((line, i) => `<span${i === home.headline.length - 1 ? ' class="hero-accent"' : ""}>${escapeHtml(line)}${i === home.headline.length - 1 ? '<i class="hero-track" aria-hidden="true"></i>' : ""}</span>`).join("")}</h1>
       <p class="lead">${escapeHtml(home.intro)}</p>
-      <div class="actions">${storeButton(locale)}<a class="text-action" href="#shapes">${escapeHtml(home.shapesLink)}${arrow}</a></div>
-      <p class="platform-note">iPhone · iPad · Mac · Apple TV</p>
+      <div class="actions">${storeButton(locale)}<a class="pill-action" href="#shapes"><span>${escapeHtml(home.shapesLink)}</span>${arrow}</a></div>
+      <ul class="platform-strip">${platformBadges.map(p => `<li>${p.icon}<span>${p.name}</span></li>`).join("")}</ul>
     </div>
-    <figure class="hero-visual">${gameImage(gameplay.crops.circular,home.shapeNames[3],"hero-image",true)}<figcaption class="image-caption"><span>04 / ${escapeHtml(home.shapeNames[3])}</span><span>${escapeHtml(home.capture)}</span></figcaption></figure>
-  </section>
-  <section class="section" id="shapes" aria-labelledby="shapes-title">
-    <div class="section-intro"><div><p class="section-number">01 / ${escapeHtml(home.shapeEyebrow)}</p><h2 id="shapes-title">${escapeHtml(home.shapeTitle)}</h2></div><p>${escapeHtml(home.shapeIntro)}</p></div>
-    <div class="shape-grid">${shapes.map((shape,i)=>`<article class="shape-card">${gameImage(gameplay.crops[shape],home.shapeNames[i],"shape-image")}<header><h3>${escapeHtml(home.shapeNames[i])}</h3><span>0${i+1}</span></header><p>${escapeHtml(home.shapeBodies[i])}</p></article>`).join("")}</div>
-  </section>
-  <section class="section" aria-labelledby="pace-title">
-    <div class="challenge">
-      <div class="capture-panel" data-gameplay-gallery>
-        <figure>${gameImage(gameplay.locales[locale.key].circular,`${home.shapeNames[3]} — ${home.capture}`,"full-capture").replace('<img ','<img id="gameplay-image" data-gameplay-image ')}<figcaption data-gameplay-caption aria-live="polite">${escapeHtml(`${home.shapeNames[3]} — ${home.capture}`)}</figcaption></figure>
-        <div class="capture-choices" role="group" aria-label="${escapeHtml(home.gallery)}">${shapes.map((shape,i)=>`<button type="button" class="capture-choice" aria-controls="gameplay-image" aria-pressed="${i===3}" data-gameplay-src="${gameplay.locales[locale.key][shape].src}" data-gameplay-alt="${escapeHtml(`${home.shapeNames[i]} — ${home.capture}`)}"><span aria-hidden="true">0${i+1}</span>${escapeHtml(home.shapeNames[i])}</button>`).join("")}</div>
+    <figure class="hero-visual" data-hero-showcase data-active-shape="${heroDefaultIndex}">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="device-frame device-frame--hero" data-tilt-card>
+        <div class="device-screen">
+          ${gameImage(gameplay.locales[locale.key][heroDefaultShape], `${home.shapeNames[heroDefaultIndex]} — ${home.capture}`, "hero-image", true).replace("<img ", '<img data-hero-image ')}
+        </div>
       </div>
-      <div class="challenge-copy"><p class="section-number">02 / ${escapeHtml(home.paceEyebrow)}</p><h2 id="pace-title">${escapeHtml(home.paceTitle)}</h2><p>${escapeHtml(home.paceBody)}</p><ul class="level-list">${home.levels.map(l=>`<li>${escapeHtml(l)}</li>`).join("")}</ul><a class="text-action" href="${pagePath(locale,"help")}">${escapeHtml(t.help)}${arrow}</a></div>
+      <div class="device-floor" aria-hidden="true"></div>
+      <div class="hero-switcher" role="group" aria-label="${escapeHtml(home.gallery)}">
+        <div class="hero-dots">${shapes.map((shape, i) => `<button type="button" class="hero-dot" aria-pressed="${i === heroDefaultIndex}" data-hero-index="${i}" data-gameplay-src="${gameplay.locales[locale.key][shape].src}" data-hero-label="0${i + 1} / ${escapeHtml(home.shapeNames[i])}" data-hero-alt="${escapeHtml(`${home.shapeNames[i]} — ${home.capture}`)}"><span class="hero-dot-num" aria-hidden="true">0${i + 1}</span><span>${escapeHtml(home.shapeNames[i])}</span></button>`).join("")}</div>
+      </div>
+      <figcaption class="image-caption"><span data-hero-caption-shape>04 / ${escapeHtml(home.shapeNames[heroDefaultIndex])}</span><span>${escapeHtml(home.capture)}</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="section shapes-section" id="shapes" aria-labelledby="shapes-title">
+    <div class="section-intro" data-reveal>
+      <div><p class="section-number">01 / ${escapeHtml(home.shapeEyebrow)}</p><h2 id="shapes-title">${escapeHtml(home.shapeTitle)}</h2></div>
+      <p>${escapeHtml(home.shapeIntro)}</p>
     </div>
+    <div class="shape-grid">${shapes.map((shape, i) => `<article class="shape-card" data-reveal style="--delay:${i * 75}ms"><div class="shape-media">${gameImage(gameplay.crops[shape], home.shapeNames[i], "shape-image")}<span class="viewfinder" aria-hidden="true"></span></div><header><div class="shape-heading"><span class="shape-glyph">${shapeGlyphs[i]}</span><h3><a href="#demo" data-shape-jump="${i}">${escapeHtml(home.shapeNames[i])}</a></h3></div><span class="shape-index">0${i + 1}</span></header><p>${escapeHtml(home.shapeBodies[i])}</p></article>`).join("")}</div>
+  </section>
+
+  <section class="section theater-section" id="demo" aria-labelledby="pace-title">
+    <div class="theater-stage" data-theater-stage data-gameplay-gallery data-active-shape="${heroDefaultIndex}">
+      <div class="theater-glow theater-glow--0" aria-hidden="true"></div>
+      <div class="theater-glow theater-glow--1" aria-hidden="true"></div>
+      <div class="theater-glow theater-glow--2" aria-hidden="true"></div>
+      <div class="theater-glow theater-glow--3" aria-hidden="true"></div>
+      <div class="challenge">
+        <div class="challenge-intro" data-reveal>
+          <p class="section-number">02 / ${escapeHtml(home.paceEyebrow)}</p>
+          <h2 id="pace-title">${escapeHtml(home.paceTitle)}</h2>
+          <p>${escapeHtml(home.paceBody)}</p>
+        </div>
+        <div class="theater-device-col">
+          <figure class="theater-device">
+            <div class="device-frame device-frame--stage">
+              <div class="device-screen">
+                ${gameImage(gameplay.locales[locale.key].circular, `${home.shapeNames[3]} — ${home.capture}`, "full-capture").replace("<img ", '<img id="gameplay-image" data-gameplay-image ')}
+              </div>
+            </div>
+            <div class="device-floor" aria-hidden="true"></div>
+            <figcaption data-gameplay-caption aria-live="polite">${escapeHtml(`${home.shapeNames[3]} — ${home.capture}`)}</figcaption>
+          </figure>
+        </div>
+        <div class="challenge-copy">
+          <div class="capture-choices" role="group" aria-label="${escapeHtml(home.gallery)}">${shapes.map((shape, i) => `<button type="button" class="capture-choice" aria-controls="gameplay-image" aria-pressed="${i === heroDefaultIndex}" data-shape-index="${i}" data-gameplay-src="${gameplay.locales[locale.key][shape].src}" data-gameplay-alt="${escapeHtml(`${home.shapeNames[i]} — ${home.capture}`)}"><span class="choice-num" aria-hidden="true">0${i + 1}</span><span class="choice-meta"><strong>${escapeHtml(home.shapeNames[i])}</strong><small>${escapeHtml(home.shapeBodies[i])}</small></span><span class="choice-glyph" aria-hidden="true">${shapeGlyphs[i]}</span><span class="choice-track" aria-hidden="true"><i></i></span></button>`).join("")}</div>
+          <ul class="level-list">${home.levels.map((level, idx) => `<li class="level-tier" data-tier="${idx + 1}"><span class="level-bars" aria-hidden="true">${[0, 1, 2, 3].map(bar => `<i${bar <= idx ? ' class="on"' : ""}></i>`).join("")}</span><span>${escapeHtml(level)}</span></li>`).join("")}</ul>
+          <a class="text-action" href="${pagePath(locale, "help")}">${escapeHtml(t.help)}${arrow}</a>
+        </div>
+      </div>
+    </div>
+
     <div class="feature-grid">
-      ${home.featureTitles.map((title,i)=>`<article class="feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${['<path d="M20 7v5h-5M4 17v-5h5M5.6 7a7 7 0 0 1 11.6-1L20 9M4 15l2.8 3A7 7 0 0 0 18.4 17"/>','<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>','<rect x="3" y="4" width="14" height="11" rx="2"/><path d="M7 20h6M10 15v5"/><rect x="16" y="11" width="5" height="10" rx="1"/>'][i]}</svg></span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(home.featureBodies[i])}</p></article>`).join("")}
+      ${home.featureTitles.map((title, i) => `<article class="feature" data-reveal style="--delay:${i * 85}ms"><div class="feature-stage">${featureVisuals[i]}</div><div class="feature-copy"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${['<path d="M20 7v5h-5M4 17v-5h5M5.6 7a7 7 0 0 1 11.6-1L20 9M4 15l2.8 3A7 7 0 0 0 18.4 17"/>', '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>', '<rect x="3" y="4" width="14" height="11" rx="2"/><path d="M7 20h6M10 15v5"/><rect x="16" y="11" width="5" height="10" rx="1"/>'][i]}</svg></span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(home.featureBodies[i])}</p></div></article>`).join("")}
     </div>
   </section>
+
   ${renderModes(locale)}
   ${renderFaq(locale, true)}
-  <section class="closing"><div><h2>${escapeHtml(home.closing)}</h2><p>${escapeHtml(home.closingBody)}</p></div>${storeButton(locale)}</section>
+
+  <section class="closing" data-reveal>
+    <div class="closing-aura" aria-hidden="true"></div>
+    <div class="closing-copy">
+      <img class="closing-icon" src="${gameplay.brand.src}" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <h2>${escapeHtml(home.closing)}</h2>
+      <p>${escapeHtml(home.closingBody)}</p>
+    </div>
+    <div class="closing-cta">${storeButton(locale)}</div>
+  </section>
 </main>
 ${footer(locale, "home")}
 </div></div>
@@ -347,7 +504,7 @@ function renderHelp(locale) {
   const copy = website[locale.key];
   help.ios[1] = copy.shapeHelp;
   help.mac[1] = copy.shapeHelp;
-  for (const platform of ["ios","mac","tvos"]) help[platform].push(copy.circularHelp);
+  for (const platform of ["ios", "mac", "tvos"]) help[platform].push(copy.circularHelp);
   help.tvos.push(copy.shapeHelp);
   const faq = [
     [help.iosTitle, help.ios],
@@ -367,19 +524,24 @@ function renderHelp(locale) {
       acceptedAnswer: { "@type": "Answer", text },
     }))],
   };
-  const cards = faq.map(([title, items], index) => `<article class="help-card"><span class="card-index">0${index + 1}</span><h2>${escapeHtml(title)}</h2><ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></article>`).join("\n");
+  const cards = faq.map(([title, items], index) => `<article class="help-card" data-reveal style="--delay:${index * 70}ms"><span class="card-index">0${index + 1}</span><h2>${escapeHtml(title)}</h2><ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></article>`).join("\n");
   return `${documentHead(locale, "help", copy.seoHelp, copy.helpLead, schema)}
-<body><div class="page"><div class="container">
+<body>
+<div class="page">
+<div class="ambient-backdrop" aria-hidden="true"><div class="ambient-orb ambient-orb--cyan"></div><div class="ambient-orb ambient-orb--portal"></div></div>
 ${header(locale, "help")}
+<div class="container">
 <main>
-  <header class="page-header"><p class="kicker">${escapeHtml(t.help)}</p><h1>${escapeHtml(help.title)}</h1><p class="lead">${escapeHtml(copy.helpLead)}</p></header>
+  <header class="page-header"><p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>${escapeHtml(t.help)}</p><h1>${escapeHtml(help.title)}</h1><p class="lead">${escapeHtml(copy.helpLead)}</p></header>
   <section class="help-grid">${cards}</section>
   ${renderModes(locale)}
   ${renderFaq(locale)}
-  <section class="download-panel"><div><h2>${escapeHtml(t.platforms)}</h2><p>${escapeHtml(t.platformsBody)}</p></div>${storeButton(locale, true)}</section>
+  <section class="download-panel" data-reveal><div><h2>${escapeHtml(t.platforms)}</h2><p>${escapeHtml(t.platformsBody)}</p></div>${storeButton(locale, true)}</section>
 </main>
 ${footer(locale, "help")}
-</div></div></body>
+</div></div>
+<script src="${websiteJs}" defer></script>
+</body>
 </html>\n`;
 }
 
@@ -401,7 +563,7 @@ function renderPrivacy(locale) {
 <body><div class="page"><div class="container">
 ${header(locale, "privacy")}
 <main>
-  <header class="page-header"><p class="kicker">Infinity Maze 1.5</p><h1>${escapeHtml(privacy.title)}</h1><p class="lead">${escapeHtml(t.privacyLead)}</p><p class="effective-date">${escapeHtml(privacy.date)}</p></header>
+  <header class="page-header"><p class="kicker">Infinity Maze</p><h1>${escapeHtml(privacy.title)}</h1><p class="lead">${escapeHtml(t.privacyLead)}</p><p class="effective-date">${escapeHtml(privacy.date)}</p></header>
   <div class="policy-grid">${sections}</div>
 </main>
 ${footer(locale, "privacy")}
@@ -421,17 +583,22 @@ function renderSupport(locale) {
     mainEntity: { "@type": "Organization", name: "Infinity Maze Support", email: supportEmail },
   };
   return `${documentHead(locale, "support", t.seoSupport, t.supportLead, schema)}
-<body><div class="page"><div class="container">
+<body>
+<div class="page">
+<div class="ambient-backdrop" aria-hidden="true"><div class="ambient-orb ambient-orb--cyan"></div><div class="ambient-orb ambient-orb--portal"></div></div>
 ${header(locale, "support")}
+<div class="container">
 <main>
-  <header class="page-header"><p class="kicker">${escapeHtml(t.support)}</p><h1>${escapeHtml(t.supportTitle)}</h1><p class="lead">${escapeHtml(t.supportLead)}</p></header>
+  <header class="page-header"><p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>${escapeHtml(t.support)}</p><h1>${escapeHtml(t.supportTitle)}</h1><p class="lead">${escapeHtml(t.supportLead)}</p></header>
   <section class="support-grid">
-    <article class="support-card"><span class="feature-icon">@</span><h2>${escapeHtml(t.emailTitle)}</h2><p>${escapeHtml(t.emailBody)}</p><a class="text-link" href="mailto:${supportEmail}?subject=Infinity%20Maze%20Support">${supportEmail}</a></article>
-    <article class="support-card"><span class="feature-icon">↗</span><h2>${escapeHtml(t.resourcesTitle)}</h2><div class="resource-links"><a href="${pagePath(locale, "help")}">${escapeHtml(t.help)}</a><a href="${pagePath(locale, "privacy")}">${escapeHtml(t.privacy)}</a>${storeButton(locale, true)}</div></article>
+    <article class="support-card" data-reveal><span class="feature-icon">@</span><h2>${escapeHtml(t.emailTitle)}</h2><p>${escapeHtml(t.emailBody)}</p><a class="text-link" href="mailto:${supportEmail}?subject=Infinity%20Maze%20Support">${supportEmail}</a></article>
+    <article class="support-card" data-reveal style="--delay:80ms"><span class="feature-icon">↗</span><h2>${escapeHtml(t.resourcesTitle)}</h2><div class="resource-links"><a href="${pagePath(locale, "help")}">${escapeHtml(t.help)}</a><a href="${pagePath(locale, "privacy")}">${escapeHtml(t.privacy)}</a>${storeButton(locale, true)}</div></article>
   </section>
 </main>
 ${footer(locale, "support")}
-</div></div></body>
+</div></div>
+<script src="${websiteJs}" defer></script>
+</body>
 </html>\n`;
 }
 
@@ -439,7 +606,7 @@ for (const locale of locales) {
   const outputDir = locale.folder ? path.join(rootDir, locale.folder) : rootDir;
   fs.mkdirSync(outputDir, { recursive: true });
   for (const pageKey of ["home", "help", "support"]) {
-    const html = {home: renderHome, help: renderHelp, support: renderSupport}[pageKey](locale);
+    const html = { home: renderHome, help: renderHelp, support: renderSupport }[pageKey](locale);
     recordPage(locale, pageKey, html);
     fs.writeFileSync(path.join(outputDir, pages[pageKey].file), html);
   }
