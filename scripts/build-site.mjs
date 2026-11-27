@@ -32,11 +32,16 @@ function recordPage(locale, pageKey, html) {
 }
 const tokenCss = `:root{${tokens.color.tokens.map(t => `--${t.name}:${t.value};`).join("")}${["spacing","radius"].flatMap(f => tokens[f].tokens.map(t => `--${t.name}:${t.value};`)).join("")}${Object.entries(tokens.type.families).map(([name,value]) => `--font-${name}:${value};`).join("")}}\n`;
 function fingerprint(folder, name, ext, source) {
-  const hash = createHash("sha256").update(source).digest("hex").slice(0,12);
+  const hash = createHash("sha256").update(source).digest("hex").slice(0, 12);
   const dir = path.join(rootDir, folder, "generated");
-  fs.mkdirSync(dir, {recursive:true});
+  fs.mkdirSync(dir, { recursive: true });
   const file = `${name}.${hash}.${ext}`;
-  fs.writeFileSync(path.join(dir,file), source);
+  for (const existing of fs.readdirSync(dir)) {
+    if (existing.startsWith(`${name}.`) && existing.endsWith(`.${ext}`) && existing !== file) {
+      fs.rmSync(path.join(dir, existing), { force: true });
+    }
+  }
+  fs.writeFileSync(path.join(dir, file), source);
   return `/${folder}/generated/${file}`;
 }
 const websiteCss = fingerprint("style", "site", "css", tokenCss + fs.readFileSync(path.join(rootDir,"style/site.css"),"utf8"));
