@@ -20,7 +20,15 @@ output.mkdir(parents=True, exist_ok=True)
 locales = {'en':'en_US','ar':'ar','de':'de','es':'es','fr':'fr','ja':'ja','ko':'ko','zh-Hans':'zh_Hans','zh-Hant':'zh_Hant'}
 shapes = {'rectangular':'','hexagonal':'_hexagonal','honeycomb':'_honeycomb','circular':'_circular'}
 manifest = {'sourceVersion':'1.7.0 (105)','locales':{},'crops':{}}
-icon_bytes = args.app_icon.read_bytes()
+# The brand icon is an opaque 512x512 PNG exported from the full-bleed 1024px
+# app icon master. Resize/flatten here so any master size yields that output.
+with Image.open(args.app_icon) as icon:
+    icon = icon.convert('RGB')
+    if icon.size != (512, 512):
+        icon = icon.resize((512, 512), Image.Resampling.LANCZOS)
+    stream = io.BytesIO()
+    icon.save(stream, format='PNG', optimize=True)
+icon_bytes = stream.getvalue()
 icon_name = 'app-icon.' + hashlib.sha256(icon_bytes).hexdigest()[:12] + '.png'
 (output/icon_name).write_bytes(icon_bytes)
 manifest['brand'] = {'src':'/images/gameplay/'+icon_name,'width':512,'height':512,'source':args.app_icon.name,'sha256':hashlib.sha256(icon_bytes).hexdigest()}

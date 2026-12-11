@@ -36,10 +36,19 @@ means received with key validation pending; neither confirms crawling or indexin
 Gameplay images were derived from actual localized simulator captures of iOS 1.7.0 (105), not synthetic scenes. `content/gameplay-images.json` records source hashes, image dimensions and the text-free crop bounds. To regenerate when the app checkout has the source captures:
 
 ```sh
+# Export an opaque 1024x1024 master from AppIcon.icon first:
+"/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool" \
+  "../InfiniteMaze Shared/AppIcon.icon" \
+  --export-image --output-file /tmp/inf-maze-icon-1024.png \
+  --platform iOS --rendition Default --width 1024 --height 1024 --scale 1
+
 python3 scripts/prepare-gameplay.py \
   --source-dir ../ui-test-artifacts/four-maze-refresh-2026-10-19/raw \
-  --app-icon '../InfiniteMaze Shared/Assets.xcassets/AppIcon.appiconset/icon-512.png'
+  --app-icon /tmp/inf-maze-icon-1024.png
 ```
+
+The brand icon is exported as an opaque 512×512 PNG from the full-bleed
+`AppIcon.icon` iOS Default rendition.
 
 Check desktop and 320/390px mobile layouts, Arabic RTL, screenshot switching, language navigation, help/support links and console errors before publishing. After publishing, independently read the deployed version and compare public routes/assets against `.wrangler/publish-manifest.json`. An upload receipt alone is not public verification.
 

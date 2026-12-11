@@ -403,10 +403,10 @@
     }
   },
   "brand": {
-    "src": "/images/gameplay/app-icon.3b782a7d17fc.png",
+    "src": "/images/gameplay/app-icon.4711829ac1cb.png",
     "width": 512,
     "height": 512,
-    "source": "icon-512.png",
-    "sha256": "3b782a7d17fcdfaea6539ce525d697e09b50b173c06089c53ca7e573474d8018"
+    "source": "icon-1024.png",
+    "sha256": "4711829ac1cbc3c5304a92982402bded92603c1551f55f1a1f899d7f4768f9b6"
   }
 }
